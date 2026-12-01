@@ -55,7 +55,7 @@ Keep AND behavior for the familiar lexical mode. Define and test whether all ter
 
 ## 2. Treat change capture as correctness work
 
-The handoff's `lastUpdated` mechanism misses some writes. It also cannot, by itself, invalidate search content when an equipment name changes or a Firestore checklist changes.
+The handoff's `lastUpdated` mechanism misses some writes. It also cannot, by itself, invalidate search content when an equipment name changes or a checklist item changes.
 
 **Proposed minimum responsibilities:**
 

@@ -19,7 +19,7 @@ A search document may describe an incident, but it cannot prove how many physica
 
 ## The useful structure already exists
 
-The handoff describes top-level problems and work records; nested comments, work, state changes, and links; metadata changes in an audit log; Firestore checklists; and equipment nodes at three levels below a facility.
+The handoff describes top-level problems and work records; nested comments, work, state changes, and links; metadata changes in an audit log; checklists (in Firestore when the handoff was written, in RTDB since 20 November 2026); and equipment nodes at three levels below a facility.
 
 A key subtlety: an L3 node may be a machine **or a “General” area node**. It is a reliable location attachment, not proof that every component mentioned in the text has its own asset identity.
 
@@ -29,7 +29,7 @@ flowchart TD
     location --> thread["Problem thread"]
     thread --> observation["Original observation"]
     thread --> events["Comments, work, close and reopen events"]
-    thread --> checklist["Linked checklist in Firestore"]
+    thread --> checklist["Linked checklist"]
     thread --> relations["Explicit links to other records"]
     events --> projection["Some work also appears in a later shift"]
     projection -.-> eventIdentity["Preserve one event identity across projections"]
@@ -109,6 +109,6 @@ The old search compatibility layer may still need separate top-level hits. Group
 3. **After evaluation:** candidate components, symptoms, action kinds, outcome summaries, multilingual embeddings.
 4. **Later:** approved manuals, image/OCR extraction, external conversations, historical asset configuration.
 
-Checklists require their own source reads and update handling because they live in Firestore. An RTDB-only document builder must explicitly mark them as outside its coverage. Likewise, a stored media URL is not evidence that the attachment's contents have been read.
+Checklists need their own update handling: an item can change without any write to its record. When the handoff was written they lived in Firestore, outside an RTDB-only builder's reach; since the 20 November 2026 cutover they live in RTDB (`checkListItems`), and a trigger on each item bumps its record for reindexing. Likewise, a stored media URL is not evidence that the attachment's contents have been read.
 
 This is the book's “sufficiency and necessity” principle in practice: add what supports a real interaction, and know how to keep it accurate.
